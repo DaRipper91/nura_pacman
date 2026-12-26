@@ -55,7 +55,8 @@ default_prepare
 build() {
 unset LDFLAGS
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
-KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Nura"
+KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Nura" \
+KCFLAGS=-Wno-error
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
 mediatek/mt6886.dtb
 }
@@ -65,6 +66,7 @@ downstreamkernel_package "$builddir" "$pkgdir" "$_carch" \
 "$_flavor" "$_outdir"
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
 KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Nura" \
+KCFLAGS=-Wno-error \
 INSTALL_MOD_PATH="$pkgdir/usr" INSTALL_MOD_STRIP=1 modules_install
 rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
 install -Dm644 "$builddir/$_outdir/arch/$_carch/boot/dts/mediatek/mt6886.dtb" \
