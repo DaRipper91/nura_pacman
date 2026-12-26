@@ -42,6 +42,7 @@ _config="config-$_flavor.$arch"
 source="
 $pkgname-$_commit.tar.gz::https://github.com
 $_config
+msync-no-float.patch
 "
 
 builddir="$srcdir/$_repository-mt6886-Pacman-t"
@@ -56,7 +57,7 @@ build() {
 unset LDFLAGS
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
 KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Nura" \
-KCFLAGS=-Wno-error
+KCFLAGS="-Wno-error -Wno-error=implicit-int -Wno-error=strict-prototypes -Wno-error=deprecated-non-prototype -Wno-error=int-conversion"
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
 mediatek/mt6886.dtb
 }
@@ -66,7 +67,7 @@ downstreamkernel_package "$builddir" "$pkgdir" "$_carch" \
 "$_flavor" "$_outdir"
 make O="$_outdir" ARCH="$_carch" LLVM=1 LLVM_IAS=1 CC="$CC" LD="$LD" \
 KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-Nura" \
-KCFLAGS=-Wno-error \
+KCFLAGS="-Wno-error -Wno-error=implicit-int -Wno-error=strict-prototypes -Wno-error=deprecated-non-prototype -Wno-error=int-conversion" \
 INSTALL_MOD_PATH="$pkgdir/usr" INSTALL_MOD_STRIP=1 modules_install
 rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
 install -Dm644 "$builddir/$_outdir/arch/$_carch/boot/dts/mediatek/mt6886.dtb" \
@@ -76,4 +77,5 @@ install -Dm644 "$builddir/$_outdir/arch/$_carch/boot/dts/mediatek/mt6886.dtb" \
 sha512sums="
 14a492a2db89a7aba4299257130c11f133bceb4e0cf8eb3529f189b630c75d12932f9529a45078de2e04c705d3b56ed0bb30047a071015a28b0846d1490f8971  linux-nothing-pacman-t.tar.gz
 e9cbf3904cf48dd30ee68263f3e55030485352578de481d0ea8a85bae95285007afae43f06451f3e3e68438704814bec3d85752b8f182fe6bd4149374582e4b7  config-nothing-pacman.aarch64
+645a727664d25d9253944d64695aae1c12d505049e07dc8c76fac1e1cdae8fc3af6fe0689be11f80e0b6d33250ea0ee8c7d1051e0ab4697a31d57b1f619d1946  msync-no-float.patch
 "
